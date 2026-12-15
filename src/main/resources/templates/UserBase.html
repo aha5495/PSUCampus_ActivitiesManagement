@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>THE Penn State Activities Database</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            /* Simple, clean solid Penn State Nittany Navy background */
+            background-color: #001e44;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px 36px 36px 36px;
+        }
+
+        /* Top Header Bar */
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .site-title {
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        /* Reasonably Sized Top-Right Profile Icon (48x48) */
+        .profile-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 52px;
+            height: 52px;
+            border-radius: 10px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.15s, background-color 0.2s;
+        }
+
+        .profile-box svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+            margin-bottom: 2px;
+        }
+
+        /* Active (Signed-In): Clickable link to /UserProfile */
+        .profile-active {
+            background-color: #ffffff;
+            color: #001e44;
+            border: 2px solid #96bee6;
+            cursor: pointer;
+        }
+
+        .profile-active:hover {
+            background-color: #e2e8f0;
+            transform: translateY(-2px);
+        }
+
+        /* Default (Not Signed-In): Muted and strictly not clickable */
+        .profile-disabled {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: not-allowed;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* Center Logo - Larger & More Prominent */
+        .hero-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 16px auto;
+            width: 100%;
+        }
+        .hero-logo {
+            max-width: 580px;
+            width: 85%;
+            border-radius: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+        }
+        /* 3x2 Navigation Buttons - Wider & More Spaced Out */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(180px, 230px));
+            justify-content: center;
+            gap: 28px 88px;
+            margin: 16px auto 12px auto;
+        }
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-color: #ffffff;
+            color: #001e44;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 14px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+            transition: background-color 0.2s, transform 0.15s;
+        }
+        .nav-btn:hover {
+            background-color: #dbeafe;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+<header class="top-header">
+    <h1 class="site-title">THE Penn State Activities Database</h1>
+
+    <!-- Clickable Profile Icon (Shown ONLY when signed in) -->
+    <a th:if="${loggedInUser != null}"
+       th:href="@{/UserProfile}"
+       class="profile-box profile-active"
+       th:title="'Profile: ' + ${loggedInUser}">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        <span>Profile</span>
+    </a>
+
+    <!-- Default Unclickable Profile Icon (Shown when NOT signed in) -->
+    <div th:if="${loggedInUser == null}"
+         class="profile-box profile-disabled"
+         title="Sign in to access profile">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        <span>Profile</span>
+    </div>
+</header>
+
+<main class="hero-center">
+    <img th:src="@{/images/HomeLogo.png}" class="hero-logo">
+</main>
+
+<nav class="nav-grid">
+    <a th:href="@{/signUp}" class="nav-btn">User Sign Up</a>
+    <a th:href="@{/login}" class="nav-btn">Login</a>
+    <a th:href="@{/administrator}" class="nav-btn">Admin Access</a>
+
+    <a th:href="@{/info}" class="nav-btn">About</a>
+    <a th:href="@{/plainDiscoverPenn}" class="nav-btn">Discover PennState</a>
+    <a th:href="@{/credits}" class="nav-btn">Credits</a>
+</nav>
+
+</body>
+</html>

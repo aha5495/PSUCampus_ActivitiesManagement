@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - THE Penn State Activities Database</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-image: url('/WEARE.png');
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 20px;
+        }
+
+        .login-card {
+            width: 150%;
+            max-width: 880px;
+            background-color: #ffffff;
+            color: #001e44;
+            border-radius: 16px;
+            padding: 32px 52px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .login-header h1 {
+            margin: 0 0 6px 0;
+            font-size: 1.6rem;
+            font-weight: 800;
+        }
+
+        .login-header p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .error-banner {
+            background-color: #fee2e2;
+            border: 1px solid #ef4444;
+            color: #991b1b;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #1e293b;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #0f172a;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #001e44;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: #001e44;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 6px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #0b3975;
+        }
+
+        .footer-links {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+        }
+
+        .footer-links a {
+            color: #1d70a2;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <div class="login-header">
+        <h1>Penn State Login</h1>
+        <p>Sign in to access your campus events and profile</p>
+    </div>
+
+    <div class="error-banner" th:if="${errorMessage != null}" th:text="${errorMessage}">
+        Invalid username or password.
+    </div>
+
+    <form th:action="@{/login}" method="post">
+        <div class="form-group">
+            <label for="username_inp">PSU Username or Email</label>
+            <input type="text" id="username_inp" name="username_inp" placeholder="e.g., abc1234" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password_inp">Password</label>
+            <input type="password" id="password_inp" name="password_inp" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit" class="btn-submit">Log In</button>
+    </form>
+
+    <div class="footer-links">
+        <a th:href="@{/}">← Back to Home</a>
+        <a th:href="@{/signUp}">Need an account? Sign Up</a>
+    </div>
+</div>
+
+</body>
+</html>

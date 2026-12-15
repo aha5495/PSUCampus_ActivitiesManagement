@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>PSActivities - Administrator Domain</title>
+    <!-- Standard external design resources for clean dashboard presentation -->
+    <link rel="stylesheet" href="https://jsdelivr.net">
+    <link rel="stylesheet" href="https://jsdelivr.net">
+</head>
+<body class="bg-light">
+
+<!-- Main Navigation Bar consistent with the Penn State Campus layout -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container-fluid">
+        <span class="navbar-brand mb-0 h1">
+            <i class="bi bi-shield-lock-fill me-2"></i>THE Penn State Activities Database: Admin Center
+        </span>
+        <div class="d-flex">
+            <!-- Dynamic placeholder reflecting authorization strings set upon login -->
+            <span class="navbar-text text-white me-3" th:text="'Authenticated Session ID: ' + ${adminSessionCode}">
+                Session ID: #00000
+            </span>
+            <a th:href="@{/logout}" class="btn btn-outline-danger btn-sm">Log Out</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <!-- Header Block identifying the primary operational panel -->
+    <div class="row mb-4">
+        <div class="col-12 text-center text-md-start">
+            <h2 class="fw-bold text-secondary">Administrator Domain Operations</h2>
+            <p class="text-muted">Manage system structures, audit security metrics, and regulate university discounts.</p>
+        </div>
+    </div>
+
+    <!-- Core Grid Workspace featuring the requested dashboard action modules -->
+    <div class="row g-4 mb-5">
+        <!-- Module 1: Admin Account Details -->
+        <div class="col-6 col-md-3">
+            <div class="card h-100 border-0 shadow-sm text-center card-hover-effect">
+                <div class="card-body d-flex flex-column align-items-center justify-content-center p-4">
+                    <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-3 mb-3">
+                        <i class="bi bi-person-badge-fill fs-3"></i>
+                    </div>
+                    <h5 class="card-title fw-semibold text-dark">Admin Account</h5>
+                    <p class="card-text text-muted small mb-3">Audit authorization logs and credential properties.</p>
+                    <a th:href="@{/admin/account}" class="btn btn-primary btn-sm w-100 mt-auto">Open Profile</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 2: Customer Service Portal -->
+        <div class="col-6 col-md-3">
+            <div class="card h-100 border-0 shadow-sm text-center card-hover-effect">
+                <div class="card-body d-flex flex-column align-items-center justify-content-center p-4">
+                    <div class="bg-success bg-opacity-10 text-success rounded-circle p-3 mb-3">
+                        <i class="bi bi-people-fill fs-3"></i>
+                    </div>
+                    <h5 class="card-title fw-semibold text-dark">Customer Service</h5>
+                    <p class="card-text text-muted small mb-3">Moderate user profiles, professors, and permissions.</p>
+                    <a th:href="@{/admin/customer-service}" class="btn btn-success btn-sm w-100 mt-auto">View Directory</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 3: Ticket Queue -->
+        <div class="col-6 col-md-3">
+            <div class="card h-100 border-0 shadow-sm text-center card-hover-effect">
+                <div class="card-body d-flex flex-column align-items-center justify-content-center p-4">
+                    <div class="bg-warning bg-opacity-10 text-warning rounded-circle p-3 mb-3">
+                        <i class="bi bi-ticket-perforated-fill fs-3"></i>
+                    </div>
+                    <h5 class="card-title fw-semibold text-dark">Ticket Queue</h5>
+                    <p class="card-text text-muted small mb-3">Verify quick response encryption gates and active scans.</p>
+                    <a th:href="@{/admin/tickets}" class="btn btn-warning btn-sm text-dark w-100 mt-auto">Review Queue</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 4: Discount Shop Configuration -->
+        <div class="col-6 col-md-3">
+            <div class="card h-100 border-0 shadow-sm text-center card-hover-effect">
+                <div class="card-body d-flex flex-column align-items-center justify-content-center p-4">
+                    <div class="bg-info bg-opacity-10 text-info rounded-circle p-3 mb-3">
+                        <i class="bi bi-tags-fill fs-3"></i>
+                    </div>
+                    <h5 class="card-title fw-semibold text-dark">Discount Shop</h5>
+                    <p class="card-text text-muted small mb-3">Adjust standard fee weights and professor tenure rules.</p>
+                    <a th:href="@{/admin/discount-shop}" class="btn btn-info btn-sm text-white w-100 mt-auto">Manage Rates</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Health Dashboard & Environment Metrics Framework -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-bottom-0 py-3">
+                    <h5 class="mb-0 fw-bold text-dark text-uppercase tracking-wider small">
+                        <i class="bi bi-heart-pulse-fill text-danger me-2"></i>Campus Database System Health
+                    </h5>
+                </div>
+                <div class="card-body pt-0 pb-4">
+                    <!-- Progress tracks reflecting processing allocations -->
+                    <div class="row g-4 align-items-center">
+                        <div class="col-md-4">
+                            <div class="d-flex justify-content-between mb-1 small text-muted">
+                                <span>PostgreSQL Connection Threading</span>
+                                <span class="fw-medium text-dark" th:text="${metrics.dbLoad + '%'}">84%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-success" role="progressbar"
+                                     th:style="'width: ' + ${metrics.dbLoad} + '%'" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="d-flex justify-content-between mb-1 small text-muted">
+                                <span>QR Encryptor Buffer Capacity</span>
+                                <span class="fw-medium text-dark" th:text="${metrics.cryptoLoad + '%'}">42%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-info" role="progressbar"
+                                     th:style="'width: ' + ${metrics.cryptoLoad} + '%'" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="d-flex justify-content-between mb-1 small text-muted">
+                                <span>Spring Application Server JVM</span>
+                                <span class="fw-medium text-dark" th:text="${metrics.jvmMemory + '%'}">61%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-warning" role="progressbar"
+                                     th:style="'width: ' + ${metrics.jvmMemory} + '%'" aria-valuenow="61" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Layout Adjustments Context Styling -->
+<style>
+    .card-hover-effect {
+        transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+    }
+    .card-hover-effect:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.08) !important;
+    }
+</style>
+
+</body>
+</html>

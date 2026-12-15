@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up (Student Information)</title>
+    <style>
+        /* Modern Centering Layout Engine */
+        body {
+            min-height: 100vh;
+            background-image: url('/PennSTATE.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-x: hidden;
+
+            /* Professional Flexbox Centering Hooks */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .content-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 480px;
+            margin-top: 40px;
+            box-sizing: border-box;
+        }
+
+        .title-primary {
+            text-align: center;
+            margin: 0 0 24px 0;
+            color: #001e44; /* Penn State Dark Blue Branding */
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #001e44;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        .form-group select,
+        .form-group input {
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            color: #1e293b;
+            background-color: #f8fafc;
+            transition: border-color 0.2s;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #001e44;
+            background-color: #ffffff;
+        }
+
+        .fee-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f1f5f9;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin: 20px 0 24px 0;
+            color: #001e44;
+            font-weight: 700;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-exit {
+            background-color: #dc2626;
+            color: white;
+        }
+
+        .btn-confirm {
+            background-color: #16a34a;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<!-- Unified Component Card Container Blueprint -->
+<div class="content-card">
+    <h1 class="title-primary">Student-Specific Information</h1>
+
+    <form th:action="@{/StudentAdvancedDetails}" th:object="${student}" method="post">
+
+        <!-- 1. Starting Term: Single Dropdown ("August 2022", "October 2022", etc.) -->
+        <div class="form-group">
+            <label for="startDate_month">Starting Month:</label>
+            <select id="startDate_month" name="startDate_month" required>
+                <option value="" disabled selected>Select Starting Month</option>
+                <option value="1">January</option>
+                <option value="3">March</option>
+                <option value="5">May</option>
+                <option value="6">June</option>
+                <option value="8">August</option>
+                <option value="10">October</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="startDate_year">Starting Year:</label>
+            <input type="number" id="startDate_year" name="startDate_year" min="2000" max="2100" required>
+        </div>
+
+        <div class="form-group">
+            <label for="gM">Graduation Month:</label>
+            <select id="gM" name="gM" required>
+                <option value="" disabled selected>Select Graduation Month</option>
+                <option value="1">January</option>
+                <option value="3">March</option>
+                <option value="5">May</option>
+                <option value="6">June</option>
+                <option value="8">August</option>
+                <option value="10">October</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="gY">Graduation Year:</label>
+            <input type="number" id="gY" name="gY" min="2024" max="2100" required>
+        </div>
+        <!-- 2. College Year (has matching getCollegeYear/setCollegeYear, so th:field works) -->
+        <div class="form-group">
+            <label for="collegeYear">College Year:</label>
+            <select id="collegeYear" name="collegeYr" onchange="previewFee()" required>
+                <option value="" disabled th:selected="${student == null or student.getCollegeYear() == null}">Select College Year</option>
+                <option value="Freshman" th:selected="${student != null and student.getCollegeYear() == 'Freshman'}">Freshman</option>
+                <option value="Sophomore" th:selected="${student != null and student.getCollegeYear() == 'Sophomore'}">Sophomore</option>
+                <option value="Junior" th:selected="${student != null and student.getCollegeYear() == 'Junior'}">Junior</option>
+                <option value="Senior" th:selected="${student != null and student.getCollegeYear() == 'Senior'}">Senior</option>
+            </select>
+        </div>
+
+        <!-- 3. Cum GPA (uses name + th:value instead of th:field to bypass set_CGPA mismatch) -->
+        <div class="form-group">
+            <label for="cumGpa">Cum GPA:</label>
+            <input type="number" id="cumGpa" name="num_CGPA"
+                   th:value="${student != null ? student.getCGPA() : ''}"
+                   step="0.01" min="0.00" max="4.00" placeholder="e.g., 3.50" required>
+        </div>
+
+        <!-- 4. Major (uses name + th:selected instead of th:field to bypass setStudentMajor mismatch) -->
+        <div class="form-group">
+            <label for="major">Major:</label>
+            <select id="major" name="major" required>
+                <option value="" disabled th:selected="${student == null or student.getMajor() == null}">Select Major</option>
+                <option value="Computer Science" th:selected="${student != null and student.getMajor() == 'Computer Science'}">Computer Science</option>
+                <option value="Computer Engineering" th:selected="${student != null and student.getMajor() == 'Computer Engineering'}">Computer Engineering</option>
+                <option value="Data Science" th:selected="${student != null and student.getMajor() == 'Data Sciences'}">Data Sciences</option>
+                <option value="Information Sciences and Technology" th:selected="${student != null and student.getMajor() == 'Information Sciences and Technology'}">Information Sciences and Technology</option>
+                <option value="Mathematics" th:selected="${student != null and student.getMajor() == 'Mathematics'}">Mathematics</option>
+                <option value="Mechanical Engineering" th:selected="${student != null and student.getMajor() == 'Mechanical Engineering'}">Mechanical Engineering</option>
+                <option value="Business" th:selected="${student != null and student.getMajor() == 'Business'}">Business</option>
+                <option value="Artificial Intelligience Engineer" th:selected="${student != null and student.getMajor() == 'AI Engineer'}">AI Engineer</option>
+                <option value="Systems Developer" th:selected="${student != null and student.getMajor() == 'Systems Developer'}">Systems Developer</option>
+                <option value="Civil Engineering" th:selected="${student != null and student.getMajor() == 'Civil Engineering'}">Civil Engineer</option>
+                <option value="English" th:selected="${student != null and student.getMajor() == 'English'}">English</option>
+                <option value="Multilinguistics" th:selected="${student != null and student.getMajor() == 'Multilinguistics'}">Multilinguistics</option>
+                <option value="Kinesology" th:selected="${student != null and student.getMajor() == 'Kinesology'}">Kinesology</option>
+                <option value="Neuroscience" th:selected="${student != null and student.getMajor() == 'Neuroscience'}">Neuroscience</option>
+                <option value="Chemistry" th:selected="${student != null and student.getMajor() == 'Chemistry'}">Chemistry</option>
+                <option value="Physics" th:selected="${student != null and student.getMajor() == 'Physics'}">Physics</option>
+                <option value="Biology" th:selected="${student != null and student.getMajor() == 'Biology'}">Biology</option>
+                <option value="Astronomy" th:selected="${student != null and student.getMajor() == 'Astronomy'}">Astronomy</option>
+                <option value="Fine Arts" th:selected="${student != null and student.getMajor() == 'Fine Arts'}">Fine Arts</option>
+            </select>
+        </div>
+
+        <!-- 5. Minor (Optional) -->
+        <div class="form-group">
+            <label for="minor">Minor (opt):</label>
+            <select id="minor" name="minor">
+                <option value="">None</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Statistics">Statistics</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Cybersecurity">Cybersecurity</option>
+                <option value="Economics">Economics</option>
+                <option value="Business">Business</option>
+            </select>
+        </div>
+
+        <!-- 6. Dynamic Fee Output -->
+        <div class="fee-row">
+            <span>Fee:</span>
+            <span id="feeDisplay"
+                  th:text="${student != null and student.getTotalCharge() > 0 ? #numbers.formatCurrency(student.getTotalCharge()) : '$155.00'}">
+            $155.00
+        </span>
+        </div>
+
+        <!-- 7. Action Buttons -->
+        <div class="button-group">
+            <a th:href="@{/}" class="btn btn-exit">Exit</a>
+            <button type="submit" class="btn btn-confirm">Confirm User</button>
+        </div>
+    </form>
+</div>
+
+<script th:inline="javascript">
+    const birthYear = /*[[${student != null && student.userBirth != null ? student.userBirth.year : 2006}]]*/ 2006;
+
+    function previewFee() {
+        year = document.getElementById("collegeYear").value
+        startFee = 150.00
+        taxAmt = 5.00
+        discountPer = 0.00
+
+        if (year === "Freshman" || year === "Sophomore") {
+            discountPer = 0.00;
+        } else if (year === "Junior") {
+            discountPer = 0.10;
+        } else if (year === "Senior") {
+            discountPer = 0.30;
+
+            const total = startFee - (startFee * discountPer) + taxAmt
+            document.getElementById("feeDisplay").textContent = "$" + total.toFixed(2)
+        }
+    }
+</script>
+</body>
+</html>

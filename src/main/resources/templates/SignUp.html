@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>PSActivities Sign Up</title>
+    <style>
+        /* 1. Global Centering Container Engine */
+        body {
+            min-height: 100vh;
+            background-image: url('/WEARE.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-x: hidden;
+
+            /* Professional Flexbox Centering Hooks */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* 2. Glassmorphism Card Overlay to ensure text readability over the stadium image */
+        .central-signup-card {
+            background: rgba(255, 255, 163, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 105, 255, 0.2);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 480px;
+            box-sizing: border-box;
+        }
+
+        .signup-main-title {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            color: #001E44; /* Penn State Dark Blue Branding */
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 3px solid #1E40AF;
+            padding-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            color: #1E40AF;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #334155;
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid #CBD5E1;
+            font-size: 1rem;
+            background: rgba(255, 255, 145, 0.9);
+            transition: all 0.2s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #1E40AF;
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.2);
+        }
+
+        /* Inline Horizontal Layout Row for Dates */
+        .form-row-dates {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .date-input-container {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .date-separator {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #64748B;
+            margin-top: 20px;
+        }
+
+        .button-row {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: space-between;
+        }
+
+        .button-row button {
+            flex: 1;
+            padding: 12px;
+            font-weight: bold;
+            font-size: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-back {
+            background-color: #E2E8F0;
+            color: #475569;
+        }
+
+        .btn-back:hover {
+            background-color: #CBD5E1;
+        }
+
+        .btn-submit {
+            background-color: #1E40AF;
+            color: white;
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+        }
+
+        .btn-submit:hover {
+            background-color: #1D4ED8;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+<!-- Wrapped inside a structured card container to center and isolate layout metrics -->
+<div class="central-signup-card">
+
+    <h2 class="signup-main-title">Sign Up</h2>
+
+    <!-- ✓ FIXED: th:action targeting your explicit @PostMapping perimeter route -->
+    <form th:action="@{/BasicDetails}" method="post" onsubmit="return validateCreditCard()">
+
+        <div class="form-group">
+            <label>User First Name:</label>
+            <input type="text" name="firstName" placeholder="First Name" required/>
+
+            <label>User Middle Name (opt):</label>
+            <input type="text" name="middleName" placeholder="Middle Name"/>
+
+            <label>User Last Name:</label>
+            <input type="text" name="lastName" placeholder="Last Name" required/>
+        </div>
+
+        <div class="form-group">
+            <label>Birthday:</label>
+            <div class="form-row-dates">
+                <select id="monthNum" name="month_num" required>
+                    <option value="" disabled selected>Month</option>
+                    <option value="1">January</option>
+                    <option value="2">February</option>
+                    <option value="3">March</option>
+                    <option value="4">April</option>
+                    <option value="5">May</option>
+                    <option value="6">June</option>
+                    <option value="7">July</option>
+                    <option value="8">August</option>
+                    <option value="9">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                </select>
+
+                <select id="dayNum" name="day_num" required>
+                    <option value="" disabled selected>Day</option>
+                </select>
+                <select id="yearNum" name="year_num" required>
+                    <option value="" disabled selected>Year</option>
+                    <option th:each="i : ${#numbers.sequence(1900, currentYear)}"
+                            th:value="${i}"
+                            th:text="${i}">
+                    </option>
+                </select>
+            </div>
+        </div>
+        <!-- College Campus -->
+        <div class="form-group">
+            <label for="collegeCampus">College Campus:</label>
+            <select id="collegeCampus" name="collegeCampus">
+                <option value="" disabled>Select Campus</option>
+                <option value="Brandywine">Brandywine</option>
+                <option value="Beaver">Beaver</option>
+                <option value="University Park">Main</option>
+                <option value="Abington">Abington</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Username:</label>
+            <input type="text" name="username_inp" placeholder="Penn State Username" required/>
+
+            <label>Password:</label>
+            <input type="password" name="password_inp" placeholder="Penn State Password" required/>
+        </div>
+
+        <h1 class="section-title">Credit Card Information</h1>
+
+        <div class="form-group">
+            <label for="cardNumber">Credit Card Number:</label>
+            <input type="text" id="cardNumber" name="cardNumber" inputmode="numeric" maxlength="16" placeholder="16-digit Card Number" size="16" required/>
+
+            <label>Expiration Date:</label>
+            <div class="form-row-dates">
+                <input type="text" id="expMonth" name="m" inputmode="numeric" maxlength="2" placeholder="MM" class="month-box" size="5" required/>
+                <span>-</span>
+                <input type="text" id="expYear" name="y" inputmode="numeric" maxlength="4" placeholder="YYYY" class="year-box" size="5" required/>
+            </div>
+
+            <label for="CardCVV">CVV:</label>
+            <input type="text" id="CardCVV" name="CardCVV" inputmode="numeric" maxlength="4" placeholder="3-digit CVV" size="3" required/>
+
+            <label for="cardCompanyName">Company:</label>
+            <input type="text" id="cardCompanyName" name="cardCompanyName" placeholder="Company Name (e.g., Visa, Amex)" required/>
+
+            <p id="cardErrorMsg" style="color: #dc2626; font-weight: 700; font-size: 0.9rem; margin-top: 8px; display: none;"></p>
+        </div>
+
+        <div class="button-row">
+            <a th:href="@{/backtrack}" class="btn-back">Go Back</a>
+            <button type="submit" class="btn-submit">Proceed</button>
+        </div>
+    </form>
+</div>
+
+<!-- Error Alerts System Context -->
+<script th:if="${param.error != null and param.error[0] == 'underage'}">
+    alert("PSActivities State Notice: Underage users are denied entry access profiles.");
+</script>
+<script>
+    const monthSelect = document.getElementById("monthNum");
+    const daySelect = document.getElementById("dayNum");
+    const yearSelect = document.getElementById("yearNum");
+
+    function getDaysInMonth(month, year) {
+        return new Date(year, month, 0).getDate();
+    }
+    function validateCreditCard() {
+        const cardNum = document.getElementById("cardNumber").value.replace(/\s+/g, "");
+        const expMonth = parseInt(document.getElementById("expMonth").value, 10);
+        const expYear = parseInt(document.getElementById("expYear").value, 10);
+        const cvv = document.getElementById("CardCVV").value.trim();
+        const company = document.getElementById("cardCompanyName").value.trim().toLowerCase();
+        const errorEl = document.getElementById("cardErrorMsg");
+
+        function showError(msg) {
+            errorEl.textContent = msg;
+            errorEl.style.display = "block";
+            return false;
+        }
+
+        // 1. Card number: digits only, 15 digits for Amex or 16 digits for Visa/Mastercard/Discover
+        const isAmex = company.includes("amex") || company.includes("american express");
+        const expectedCardLen = isAmex ? 15 : 16;
+
+        if (!/^\d+$/.test(cardNum) || cardNum.length !== expectedCardLen) {
+            return showError(`Card number must be ${expectedCardLen} digits${isAmex ? " for American Express" : ""}.`);
+        }
+
+        // 2. Expiration month (1-12) and 4-digit year not in the past
+        if (isNaN(expMonth) || expMonth < 1 || expMonth > 12) {
+            return showError("Expiration month (MM) must be between 01 and 12.");
+        }
+
+        const now = new Date();
+        const currentYear = now.getFullYear();
+        const currentMonth = now.getMonth() + 1;
+
+        if (isNaN(expYear) || String(expYear).length !== 4 || expYear < currentYear || (expYear === currentYear && expMonth < currentMonth)) {
+            return showError("Card is expired or year is invalid. Enter a valid future YYYY.");
+        }
+
+        // 3. CVV: 4 digits for Amex, 3 digits for standard cards
+        const expectedCvvLen = isAmex ? 4 : 3;
+        if (!/^\d+$/.test(cvv) || cvv.length !== expectedCvvLen) {
+            return showError(`CVV must be ${expectedCvvLen} digits.`);
+        }
+
+        errorEl.style.display = "none";
+        return true;
+    }
+    function updateDayOptions() {
+        const selectedMonth = parseInt(monthSelect.value);
+        const selectedYear = parseInt(yearSelect.value);
+
+        daySelect.innerHTML = '<option value="" disabled selected>Day</option>';
+
+        if (!selectedMonth || !selectedYear) {
+            return;
+        }
+
+        const daysInMonth = getDaysInMonth(selectedMonth, selectedYear);
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const option = document.createElement("option");
+            option.value = day;
+            option.textContent = day;
+            daySelect.appendChild(option);
+        }
+    }
+
+    monthSelect.addEventListener("change", updateDayOptions);
+    yearSelect.addEventListener("change", updateDayOptions);
+</script>
+</body>
+</html>

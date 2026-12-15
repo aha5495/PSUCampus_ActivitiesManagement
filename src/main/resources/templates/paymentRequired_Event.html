@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${event.title} + ' - Mandatory Registration'">Registration Required Event</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: #1e1e1e;
+      background-image: radial-gradient(#333333 1px, transparent 1px);
+      background-size: 16px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #ffffff;
+    }
+    .phone-card {
+      width: 100%;
+      max-width: 460px;
+      background-color: #363636;
+      border: 3px solid #a3a3a3;
+      border-radius: 36px;
+      padding: 22px 26px 28px 26px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+    .top-search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      flex: 1;
+      background: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 7px 12px;
+      font-size: 0.95rem;
+      color: #111827;
+      outline: none;
+    }
+    .close-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: #dc2626;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .event-heading {
+      text-align: center;
+      font-size: 1.55rem;
+      font-weight: 500;
+      margin: 4px 0 14px 0;
+    }
+    .media-row {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+    .poster-box {
+      width: 100%;
+      height: 175px;
+      background-color: #1d70a2;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+    .poster-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .desc-col label {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .desc-box {
+      width: 100%;
+      height: 148px;
+      background-color: #6b7280;
+      padding: 10px;
+      font-size: 0.85rem;
+      line-height: 1.35;
+      color: #f9fafb;
+      overflow-y: auto;
+      border-radius: 4px;
+    }
+    .action-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .action-row form {
+      flex: 1;
+      display: flex;
+    }
+    .btn {
+      width: 100%;
+      border: none;
+      padding: 8px 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #ffffff;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.2;
+      border-radius: 3px;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-register { background-color: #2e6f40; }
+    .btn-pay { background-color: #1d70a2; }
+    .btn-withdraw { background-color: #8b1e16; }
+    .field-group {
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .field-group label {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+    .field-box {
+      width: 100%;
+      background: #ffffff;
+      color: #111827;
+      padding: 7px 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 2px;
+      min-height: 32px;
+    }
+    .additional-box {
+      min-height: 76px;
+      text-align: left;
+      font-weight: 400;
+    }
+    .payment-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+    .status-banner {
+      background: rgba(22, 163, 74, 0.25);
+      border: 1px solid #4ade80;
+      color: #bbf7d0;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+<div class="phone-card">
+  <div class="top-search-row">
+    <input type="text" class="search-input" placeholder="Type,search for event here"
+           onkeydown="if(event.key==='Enter') window.location.href='/discoverPenn'">
+    <a th:href="@{/discoverPenn}" class="close-dot" title="Back to DiscoverPenn"></a>
+  </div>
+
+  <div class="status-banner" th:if="${statusMessage != null}" th:text="${statusMessage}"></div>
+
+  <h1 class="event-heading">Registration Required Event</h1>
+
+  <div class="media-row">
+    <div class="poster-box">
+      <img th:src="${event.imageUrl}"
+           referrerpolicy="no-referrer"
+           onerror="this.onerror=null; this.src='/images/PennSTATE.png';"
+           alt="eventImg.png">
+    </div>
+    <div class="desc-col">
+      <label>Description of Event:</label>
+      <div class="desc-box">
+        <strong th:text="${event.title}">Event Title</strong><br><br>
+        <span th:text="'Campus: ' + ${event.campus}">Campus</span><br>
+        <span th:text="'Location: ' + ${event.locationText}">Location</span><br>
+        <span th:text="'Payment: ' + (${isPaid} ? 'Completed ✓' : 'Mandatory Fee Pending')">Payment</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="action-row">
+    <form th:action="@{/event/register}" method="post">
+      <input type="hidden" name="title" th:value="${event.title}">
+      <input type="hidden" name="campus" th:value="${event.campus}">
+      <input type="hidden" name="dateText" th:value="${event.dateText}">
+      <input type="hidden" name="locationText" th:value="${event.locationText}">
+      <input type="hidden" name="imageUrl" th:value="${event.imageUrl}">
+      <input type="hidden" name="signUpMandatory" value="true">
+      <input type="hidden" name="eventUrl" th:value="${event.eventUrl}">
+      <button type="submit" class="btn btn-register"
+              th:text="${isRegistered} ? 'Spot Registered ✓' : 'Register spot in (event)'">
+        Register spot in (event)
+      </button>
+    </form>
+
+    <form th:action="@{/event/pay}" method="post">
+      <input type="hidden" name="title" th:value="${event.title}">
+      <input type="hidden" name="campus" th:value="${event.campus}">
+      <input type="hidden" name="dateText" th:value="${event.dateText}">
+      <input type="hidden" name="locationText" th:value="${event.locationText}">
+      <input type="hidden" name="imageUrl" th:value="${event.imageUrl}">
+      <input type="hidden" name="signUpMandatory" value="true">
+      <input type="hidden" name="eventUrl" th:value="${event.eventUrl}">
+      <button type="submit" class="btn btn-pay"
+              th:text="${isPaid} ? 'Payment Completed ✓' : 'Complete Payment(Mandatory)!'">
+        Complete Payment(Mandatory)!
+      </button>
+    </form>
+
+    <form th:action="@{/event/withdraw}" method="post">
+      <input type="hidden" name="title" th:value="${event.title}">
+      <input type="hidden" name="campus" th:value="${event.campus}">
+      <input type="hidden" name="dateText" th:value="${event.dateText}">
+      <input type="hidden" name="locationText" th:value="${event.locationText}">
+      <input type="hidden" name="imageUrl" th:value="${event.imageUrl}">
+      <input type="hidden" name="signUpMandatory" value="true">
+      <input type="hidden" name="eventUrl" th:value="${event.eventUrl}">
+      <button type="submit" class="btn btn-withdraw">Withdraw<br>Registration</button>
+    </form>
+  </div>
+
+  <div class="field-group">
+    <label>Primary Club:</label>
+    <div class="field-box" th:text="'Penn State ' + ${event.campus} + ' Student Activities'">Primary Club</div>
+  </div>
+
+  <div class="field-group">
+    <label>Duration(time meet):</label>
+    <div class="field-box" th:text="${event.dateText}">Date &amp; Time</div>
+  </div>
+
+  <div class="field-group">
+    <label>Additional Info:</label>
+    <div class="field-box additional-box">
+      <span th:text="'Campus: ' + ${event.campus} + ' | Venue: ' + ${event.locationText}">Details</span><br><br>
+      <a th:href="${event.eventUrl}" target="_blank" style="color: #1d70a2; font-weight: 600;">
+        View Official DiscoverEast Listing
+      </a>
+    </div>
+  </div>
+
+  <div class="field-group">
+    <label>Payment and Deadline:</label>
+    <div class="payment-split">
+      <div class="field-box" th:text="${isPaid} ? 'PAID ($0.00 Due)' : '$15.00 Mandatory Fee'">$15.00 Mandatory Fee</div>
+      <div class="field-box" th:text="'Due Before: ' + ${event.dateText}">Due Before Event</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

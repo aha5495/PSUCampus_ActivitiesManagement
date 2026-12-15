@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${username} + ' on DiscoverPenn'">User Profile - DiscoverPenn</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-color: #f2f2f2;
+            color: #322f31;
+        }
+
+        /* Top Navigation Bar (Scratch-style bar in Penn State Navy) */
+        .top-nav {
+            background-color: #001e44;
+            color: #ffffff;
+            height: 48px;
+            padding: 0 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .brand-logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 0.4px;
+        }
+
+        .nav-link {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .logout-link {
+            color: #fca5a5;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        .logout-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Main Scratch-Style White Profile Container */
+        .profile-wrapper {
+            max-width: 960px;
+            margin: 28px auto;
+            background-color: #ffffff;
+            border: 1px solid #d9d9d9;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+
+        /* Top Profile Header (Avatar + Username + Role + Joined Date + Campus) */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 22px 28px;
+            border-bottom: 1px solid #e0e0e0;
+            background-color: #fafafa;
+        }
+
+        .avatar-box {
+            width: 68px;
+            height: 68px;
+            border-radius: 6px;
+            border: 1px solid #cccccc;
+            background-color: #001e44;
+            overflow: hidden;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-meta h1 {
+            margin: 0 0 6px 0;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: #222222;
+        }
+
+        .meta-line {
+            font-size: 0.88rem;
+            color: #666666;
+            margin: 2px 0;
+        }
+
+        .meta-line span.divider {
+            margin: 0 8px;
+            color: #cccccc;
+        }
+
+        /* Two-Column Body Split (Left: About Me / Working On | Right: Signed-Up Events) */
+        .profile-body {
+            display: grid;
+            grid-template-columns: 1.55fr 1fr;
+            min-height: 360px;
+        }
+
+        .left-column {
+            padding: 24px 28px;
+            border-right: 1px solid #e0e0e0;
+        }
+
+        .right-column {
+            padding: 24px 24px;
+            background-color: #fcfcfc;
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #322f31;
+            margin: 0 0 12px 0;
+        }
+
+        .about-box {
+            background-color: #f9f9f9;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            padding: 14px;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: #555555;
+            min-height: 105px;
+            margin-bottom: 24px;
+        }
+
+        /* Signed-Up Events Feed (Right Column) */
+        .activity-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .activity-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #eaeaea;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #1d70a2;
+        }
+
+        .activity-sub {
+            font-size: 0.82rem;
+            color: #666666;
+        }
+
+        .status-tag {
+            display: inline-block;
+            width: fit-content;
+            margin-top: 3px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .tag-confirmed {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .tag-pending {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .empty-feed {
+            font-size: 0.88rem;
+            color: #777777;
+            font-style: italic;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Navigation Bar -->
+<header class="top-nav">
+    <div class="nav-left">
+        <a th:href="@{/discoverPenn}" class="brand-logo">DiscoverPenn</a>
+        <a th:href="@{/discoverPenn}" class="nav-link">Explore Events</a>
+        <a th:href="@{/CreatePost}" class="nav-link">Create Post</a>
+        <a th:href="@{/}" class="nav-link">Home</a>
+    </div>
+    <div class="nav-right">
+        <span th:text="${username}">username</span>
+        <a th:href="@{/logout}" class="logout-link">Log Out</a>
+    </div>
+</header>
+
+<!-- Main Profile Card -->
+<main class="profile-wrapper">
+    <!-- Header Row (Avatar + Username + Joined Date + Campus) -->
+    <section class="profile-header">
+        <div class="avatar-box">
+            <img th:src="@{/images/HomeLogo.png}" alt="User Avatar">
+        </div>
+        <div class="user-meta">
+            <h1 th:text="${username}">username</h1>
+            <div class="meta-line">
+                <span th:text="${role}">Student</span>
+                <span class="divider">|</span>
+                <span th:text="'Joined ' + ${joinedDate}">Joined December 13, 2026</span>
+            </div>
+            <div class="meta-line" th:text="${collegeCampus} + ' Campus • Penn State'">
+                University Park Campus • Penn State
+            </div>
+        </div>
+    </section>
+
+    <!-- Two-Column Content Area -->
+    <section class="profile-body">
+        <!-- Left Column: About Me & What I'm Working On -->
+        <div class="left-column">
+            <h2 class="section-title">About me</h2>
+            <div class="about-box">
+                Hello! I'm a Penn State member exploring campus activities and cross-campus events.
+                <em>(Editable bio section coming soon.)</em>
+            </div>
+
+            <h2 class="section-title">What I'm working on</h2>
+            <div class="about-box" style="margin-bottom: 0;">
+                Participating in upcoming <span th:text="${collegeCampus}">Penn State</span> student events and club activities.
+            </div>
+        </div>
+
+        <!-- Right Column: Events Signed Up For -->
+        <div class="right-column">
+            <h2 class="section-title">What I've signed up for</h2>
+            <ul class="activity-list">
+                <li class="activity-item" th:each="reg : ${registrations}">
+                    <span class="activity-title" th:text="${reg.eventTitle}">Event Name</span>
+                    <span class="activity-sub"
+                          th:text="${reg.campus} + ' • ' + ${reg.dateText}">Campus • Date</span>
+                    <span th:class="${reg.paymentCompleted} ? 'status-tag tag-confirmed' : 'status-tag tag-pending'"
+                          th:text="${reg.paymentCompleted} ? 'Spot Confirmed ✓' : 'Payment Pending (' + ${reg.feeText} + ')'">
+                            Status
+                        </span>
+                </li>
+            </ul>
+
+            <p class="empty-feed" th:if="${#lists.isEmpty(registrations)}">
+                No events signed up yet. Head back to Explore Events to register!
+            </p>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

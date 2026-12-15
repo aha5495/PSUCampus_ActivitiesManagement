@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>DiscoverPenn</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 16px 36px;
+            background-image: url('/WEARE.png');
+            background-size: 100% 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #ffffff;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .btn-back {
+            grid-column: 1;
+            justify-self: flex-start;
+            background-color: #ffffff;
+            color: #001e44;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-back:hover {
+            background-color: #dbeafe;
+        }
+        /* Top Header Bar */
+        .top-bar {
+            display: grid;
+            grid-template-columns: 1fr minmax(320px, 520px) 1fr;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* Wide Search Input (Top-Center) */
+        .search-box {
+            grid-column: 2;
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 8px 16px;
+            width: 100%;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 1rem;
+            color: #1e293b;
+            width: 100%;
+        }
+
+        .clear-btn {
+            background: none;
+            border: none;
+            color: #dc2626;
+            font-weight: 800;
+            font-size: 1.05rem;
+            cursor: pointer;
+            padding: 0 0 0 10px;
+        }
+
+        /* User Actions (Top-Right) */
+        .user-actions {
+            grid-column: 3;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 14px;
+        }
+
+        /* Weekly Caption */
+        .weekly_activities {
+            margin: 6px auto 12px auto;
+            width: fit-content;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #ffffff;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.75);
+            padding-bottom: 4px;
+        }
+
+        .btn-create {
+            background-color: #16a34a;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-create:hover {
+            opacity: 0.92;
+        }
+
+        .user-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: rgba(0, 30, 68, 0.9);
+            border: 2px solid #ffffff;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .user-badge svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+        .user-badge-disabled {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: rgba(0, 30, 68, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            color: rgba(255, 255, 255, 0.45);
+            font-size: 0.7rem;
+            font-weight: 700;
+            cursor: not-allowed;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .user-badge-disabled svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* Section Containers */
+        .category-section {
+            margin-bottom: 18px;
+        }
+
+        .category-section:last-of-type {
+            margin-bottom: 4px;
+        }
+
+        .section-heading {
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin: 0 auto 10px auto;
+            width: fit-content;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.75);
+            padding-bottom: 4px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+        }
+
+        /* Carousel Row Wrapper */
+        .carousel-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+        }
+
+        .scroll-arrow {
+            background: rgba(0, 30, 68, 0.88);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 8px;
+            width: 34px;
+            height: 70px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background 0.2s;
+        }
+
+        .scroll-arrow:hover {
+            background: #001e44;
+        }
+
+        /* Event Cards Track */
+        .cards-track {
+            display: flex;
+            gap: 26px;
+            max-width: 820px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 4px;
+            scrollbar-width: none;
+        }
+
+        .cards-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .event-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 180px;
+            flex-shrink: 0;
+        }
+
+        .event-card {
+            width: 100%;
+            height: 126px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #001e44;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.15s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .event-label {
+            margin-top: 6px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-align: center;
+            color: #ffffff;
+            background: rgba(0, 30, 68, 0.78);
+            padding: 2px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 180px;
+        }
+    </style>
+</head>
+<body>
+<!--/*@thymesVar id="collegeCampus" type="java.lang.String"*/-->
+
+<!-- TOP NAVIGATION BAR -->
+<header class="top-bar">
+    <a th:href="@{/Base}" class="btn-back">← Back</a>
+    <div class="search-box">
+        <input type="text" id="eventSearch" placeholder="Type event" onkeyup="filterEvents()">
+        <button type="button" class="clear-btn" onclick="clearSearch()" title="Clear">X</button>
+    </div>
+
+    <div class="user-actions">
+        <a th:href="@{/CreatePost}" class="btn-create">Create Post</a>
+        <!-- Clickable when signed in -->
+        <a th:if="${session.loggedInUsername != null}"
+           th:href="@{/UserProfile}"
+           class="user-badge"
+           th:title="'Profile: ' + ${session.loggedInUsername}">
+            <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+            <span>User</span>
+        </a>
+
+        <!-- Unclickable when NOT signed in -->
+        <div th:if="${session.loggedInUsername == null}"
+             class="user-badge-disabled"
+             title="Sign in to view profile">
+            <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+            <span>Guest</span>
+        </div>
+
+    </div>
+</header>
+
+<!-- ROW 1: WEEKLY LOCAL-CAMPUS ACTIVITIES -->
+<section class="category-section">
+    <h2 class="weekly_activities">
+        Weekly (<span id="campusName" th:text="${collegeCampus ?: 'PState_Campus'}"></span>) Activities
+    </h2>
+
+    <div class="carousel-wrapper">
+        <button type="button" class="scroll-arrow" onclick="scrollTrack('weeklyTrack', -200)">◀</button>
+        <div class="cards-track" id="weeklyTrack">
+            <div class="event-item" th:each="ev : ${weeklyEvents}">
+                <a th:href="@{/eventDetails(
+                        title=${ev.title},
+                        campus=${ev.campus ?: collegeCampus},
+                        dateText=${ev.dateText},
+                        locationText=${ev.locationText},
+                        imageUrl=${ev.imageUrl},
+                        signUpMandatory=${ev.signUpMandatory},
+                        feeText=${ev.feeText},
+                        eventUrl=${ev.eventUrl})}"
+                   style="text-decoration: none; width: 100%;">
+                    <div class="event-card">
+                        <img th:src="@{${ev.imageUrl}}"
+                             onerror="this.onerror=null; this.src='/images/PennSTATE.png';"
+                             alt="Event Flyer"
+                             style="width: 100%; height: 60px; object-fit: cover; display: block;">
+                        <div style="padding: 5px 8px; font-size: 0.72rem; line-height: 1.2;">
+                            <strong th:text="${ev.dateText}" style="display: block; color: #001e44;">Date</strong>
+                            <span th:text="${ev.locationText}" style="color: #334155;">Location</span>
+                        </div>
+                    </div>
+                </a>
+                <span class="event-label" th:text="${ev.title}">event_Name</span>
+            </div>
+
+            <th:block th:if="${#lists.isEmpty(weeklyEvents)}">
+                <div class="event-item">
+                    <div class="event-card"></div>
+                    <span class="event-label">event_Name1</span>
+                </div>
+                <div class="event-item">
+                    <div class="event-card"></div>
+                    <span class="event-label">event_Name2</span>
+                </div>
+                <div class="event-item">
+                    <div class="event-card"></div>
+                    <span class="event-label">event_Name3</span>
+                </div>
+                <div class="event-item">
+                    <div class="event-card"></div>
+                    <span class="event-label">event_Name4</span>
+                </div>
+            </th:block>
+        </div>
+        <button type="button" class="scroll-arrow" onclick="scrollTrack('weeklyTrack', 200)">▶</button>
+    </div>
+</section>
+
+<!-- ROW 2: SIGN-UP MANDATORY -->
+<section class="category-section">
+    <h3 class="section-heading">SIGN-UP MANDATORY</h3>
+    <div class="carousel-wrapper">
+        <button type="button" class="scroll-arrow" onclick="scrollTrack('mandatoryTrack', -200)">◀</button>
+        <div class="cards-track" id="mandatoryTrack">
+            <div class="event-item" th:each="ev : ${mandatoryEvents}">
+                <a th:href="@{/eventDetails(
+                        title=${ev.title},
+                        campus=${ev.campus ?: collegeCampus},
+                        dateText=${ev.dateText},
+                        locationText=${ev.locationText},
+                        imageUrl=${ev.imageUrl},
+                        signUpMandatory=true,
+                        feeText=${ev.feeText},
+                        eventUrl=${ev.eventUrl})}"
+                   style="text-decoration: none; width: 100%;">
+                    <div class="event-card" style="padding: 0; overflow: hidden; height: 126px;">
+                        <img th:src="@{${ev.imageUrl}}"
+                             onerror="this.onerror=null; this.src='/images/PennSTATE.png';"
+                             alt="Event Flyer"
+                             style="width: 100%; height: 60px; object-fit: cover; display: block;">
+                        <div style="padding: 5px 8px; font-size: 0.72rem; line-height: 1.2;">
+                            <strong th:text="${ev.dateText}" style="display: block; color: #001e44;">Date</strong>
+                            <span th:text="${ev.locationText}" style="color: #334155;">Location</span>
+                        </div>
+                    </div>
+                </a>
+                <span class="event-label" th:text="${ev.title}">Mandatory_Sign</span>
+            </div>
+
+            <th:block th:if="${#lists.isEmpty(mandatoryEvents)}">
+                <div class="event-item">
+                    <div class="event-card"></div>
+                    <span class="event-label">Mandatory_Sign1</span>
+                </div>
+                <div class="event-item">
+                    <div class="event-card"></div>
+                    <span class="event-label">Mandatory_Sign2</span>
+                </div>
+                <div class="event-item">
+                    <div class="event-card"></div>
+                    <span class="event-label">Mandatory_Sign3</span>
+                </div>
+            </th:block>
+        </div>
+        <button type="button" class="scroll-arrow" onclick="scrollTrack('mandatoryTrack', 200)">▶</button>
+    </div>
+</section>
+
+<!-- ROW 3: CROSS-CAMPUS EVENTS -->
+<section class="category-section">
+    <h3 class="section-heading">CROSS-CAMPUS EVENTS</h3>
+    <div class="carousel-wrapper">
+        <button type="button" class="scroll-arrow" onclick="scrollTrack('crossCampusTrack', -200)">◀</button>
+        <div class="cards-track" id="crossCampusTrack">
+            <div class="event-item" th:each="ev : ${crossCampusEvents}">
+                <a th:href="@{/eventDetails(
+                        title=${ev.title},
+                        campus=${ev.campus ?: collegeCampus},
+                        dateText=${ev.dateText},
+                        locationText=${ev.locationText},
+                        imageUrl=${ev.imageUrl},
+                        signUpMandatory=${ev.signUpMandatory},
+                        feeText=${ev.feeText},
+                        eventUrl=${ev.eventUrl})}"
+                   style="text-decoration: none; width: 100%;">
+                    <div class="event-card" style="padding: 0; overflow: hidden; height: 126px;">
+                        <img th:src="@{${ev.imageUrl}}"
+                             onerror="this.onerror=null; this.src='/images/PennSTATE.png';"
+                             alt="Event Flyer"
+                             style="width: 100%; height: 60px; object-fit: cover; display: block;">
+                        <div style="padding: 5px 8px; font-size: 0.72rem; line-height: 1.2;">
+                            <strong th:text="${ev.dateText}" style="display: block; color: #001e44;">Date</strong>
+                            <span th:text="${ev.locationText}" style="color: #334155;">Location</span>
+                        </div>
+                    </div>
+                </a>
+                <span class="event-label" th:text="${ev.title}">Cross_Campus_Event</span>
+            </div>
+
+            <th:block th:if="${#lists.isEmpty(crossCampusEvents)}">
+                <div class="event-item">
+                    <div class="event-card"></div>
+                    <span class="event-label">OOC_ev1</span>
+                </div>
+                <div class="event-item">
+                    <div class="event-card"></div>
+                    <span class="event-label">OOC_ev2</span>
+                </div>
+                <div class="event-item">
+                    <div class="event-card"></div>
+                    <span class="event-label">OOC_ev3</span>
+                </div>
+                <div class="event-item">
+                    <div class="event-card"></div>
+                    <span class="event-label">OOC_ev4</span>
+                </div>
+            </th:block>
+        </div>
+        <button type="button" class="scroll-arrow" onclick="scrollTrack('crossCampusTrack', 200)">▶</button>
+    </div>
+</section>
+<script>
+    //December 13:Simple HTML Practice; Make the Background instead of a generic Penn State, the campus selected;
+    function setPSBackground(){
+        let campusBckg = "url('/images/WEARE.png')";
+        const campusElement = document.getElementById("campusName");
+
+        if (!campusElement) {
+            document.body.style.backgroundImage = campusBckg;
+            return;
+        }
+
+        const collegeName = campusElement.textContent.trim().toLowerCase();
+
+        switch (collegeName) {
+            case "abington":
+                campusBckg = "url('/images/Abingtonbckg.png')";
+                break;
+            case "beaver":
+                campusBckg = "url('/images/Beaverbckg.png')";
+                break;
+            case "brandywine":
+                campusBckg = "url('/images/Brandywinebckg.png')";
+                break;
+            case "main":
+            case "university park":
+                campusBckg = "url('/images/UPbckg.png')";
+                break;
+            default:
+                campusBckg = "url('/images/WEARE.png')";
+        }
+
+        document.body.style.backgroundImage = campusBckg;
+    }
+    // Connect this back to JavaFX where we used Listeners to handle data changes;
+    document.addEventListener("DOMContentLoaded", () => {
+        setPSBackground();
+
+        const campusColors = ["#fde047", "#38bdf8", "#4ade80", "#f472b6", "#fb923c", "#c084fc"];
+        const randomColor = campusColors[Math.floor(Math.random() * campusColors.length)];
+        const campusSpan = document.getElementById("campusName");
+
+        if (campusSpan) {
+            campusSpan.style.color = randomColor;
+        }
+    });
+
+    // 2. Horizontal carousel button scrolling
+    function scrollTrack(trackId, distance) {
+        const track = document.getElementById(trackId);
+        if (track) {
+            track.scrollBy({ left: distance, behavior: "smooth" });
+        }
+    }
+
+    // 3. Live search filter across all event cards
+    function filterEvents() {
+        const query = document.getElementById("eventSearch").value.toLowerCase();
+        const items = document.querySelectorAll(".event-item");
+        items.forEach(item => {
+            const text = item.textContent.toLowerCase();
+            item.style.display = text.includes(query) ? "flex" : "none";
+        });
+    }
+
+    // 4. Clear search input ('X' button)
+    function clearSearch() {
+        const input = document.getElementById("eventSearch");
+        input.value = "";
+        filterEvents();
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up (Professor Information)</title>
+    <style>
+        body {
+            min-height: 100vh;
+            background-image: url('/static/WEARE.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            margin: 0;
+            padding: 32px;
+            box-sizing: border-box;
+            overflow-x: hidden;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .content-card {
+            background: rgba(255, 255, 255, 0.94);
+            padding: 44px 52px;
+            border-radius: 22px;
+            box-shadow: 0 16px 45px rgba(0, 0, 0, 0.28);
+            width: 100%;
+            max-width: 760px;
+            box-sizing: border-box;
+        }
+
+        .title-primary {
+            text-align: center;
+            margin: 0 0 34px 0;
+            color: #001e44;
+            font-size: 3rem;
+            line-height: 1.05;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            color: #001e44;
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            background-color: #ffffff;
+            color: #0f172a;
+            font-size: 1.15rem;
+            box-sizing: border-box;
+        }
+
+        .form-group input::placeholder {
+            color: #64748b;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #1e40af;
+            box-shadow: 0 0 0 4px rgba(30, 64, 175, 0.18);
+        }
+
+        .date-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .tenure-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .tenure-row input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            accent-color: #1e40af;
+        }
+
+        .tenure-row label {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .button-row {
+            margin-top: 34px;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .btn-back,
+        .btn-submit {
+            display: inline-block;
+            border-radius: 12px;
+            padding: 15px 18px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            text-align: center;
+            text-decoration: none;
+            box-sizing: border-box;
+        }
+
+        .btn-back {
+            background-color: #e2e8f0;
+            color: #334155;
+        }
+
+        .btn-submit {
+            border: none;
+            background-color: #1e40af;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(30, 64, 175, 0.32);
+        }
+
+        .btn-back:hover {
+            background-color: #cbd5e1;
+        }
+
+        .btn-submit:hover {
+            background-color: #1d4ed8;
+        }
+
+        @media (max-width: 640px) {
+            .content-card {
+                padding: 32px 24px;
+            }
+
+            .title-primary {
+                font-size: 2.25rem;
+            }
+
+            .date-row,
+            .button-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Unified Component Card Container Blueprint -->
+<div class="content-card">
+  <h1 class="title-primary">Faculty-Specific Information</h1>
+  <!-- Future form input elements will map cleanly down here -->
+  <form th:action="@{/FacultyAdvancedDetails}" method="post">
+      <div class="form-group">
+          <label for="title">Faculty Title:</label>
+          <select id="title" name="title" required>
+              <option value="" disabled selected>Select Title</option>
+              <option value="Assistant Professor">Assistant Professor</option>
+              <option value="Associate Professor">Associate Professor</option>
+              <option value="Professor">Professor</option>
+              <option value="Lecturer">Lecturer</option>
+              <option value="Adjunct Professor">Adjunct Professor</option>
+              <option value="Department Chair">Department Chair</option>
+              <option value="Teaching Assistant">Teaching Assistant</option>
+          </select>
+      </div>
+
+      <div class="form-group">
+          <label for="area_of_Expertise">Area of Expertise:</label>
+          <input id="area_of_Expertise"
+                 type="text"
+                 name="area_of_Expertise"
+                 placeholder="Example: Data Science, Cybersecurity, Biology"
+                 required/>
+      </div>
+
+      <div class="form-group">
+          <label for="department">Department:</label>
+          <select id="department" name="department" required>
+              <option value="" disabled selected>Select Department</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Information Technology">Information Technology</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Business">Business</option>
+              <option value="Biology">Biology</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="Psychology">Psychology</option>
+              <option value="English">English</option>
+              <option value="Communications">Communications</option>
+          </select>
+      </div>
+
+      <div class="form-group">
+          <label for="officeLocation">Office Location:</label>
+          <input id="officeLocation"
+                 type="text"
+                 name="officeLocation"
+                 placeholder="Example: Main Building 205"
+                 required/>
+      </div>
+
+      <div class="form-group">
+          <label>Start Date:</label>
+          <div class="date-row">
+              <select name="startDate_month" required>
+                  <option value="" disabled selected>Month</option>
+                  <option value="1">January</option>
+                  <option value="2">February</option>
+                  <option value="3">March</option>
+                  <option value="4">April</option>
+                  <option value="5">May</option>
+                  <option value="6">June</option>
+                  <option value="7">July</option>
+                  <option value="8">August</option>
+                  <option value="9">September</option>
+                  <option value="10">October</option>
+                  <option value="11">November</option>
+                  <option value="12">December</option>
+              </select>
+
+              <select name="startDate_year" required>
+                  <option value="" disabled selected>Year</option>
+                  <option th:each="i : ${#numbers.sequence(1970, currentYear)}"
+                          th:value="${i}"
+                          th:text="${i}">
+                  </option>
+              </select>
+          </div>
+      </div>
+
+      <div class="form-group">
+          <label>Tenure Status:</label>
+          <div class="tenure-row">
+              <input id="tenure" type="checkbox" name="tenure" value="true"/>
+              <label for="tenure">Tenured Professor</label>
+          </div>
+
+          <input type="hidden" name="_tenure" value="on"/>
+      </div>
+
+      <div class="button-row">
+          <a th:href="@{/signUp}" class="btn-back">Go Back</a>
+          <button type="submit" class="btn-submit">Confirm Professor Details</button>
+      </div>
+  </form>
+</div>
+
+</body>
+</html>
