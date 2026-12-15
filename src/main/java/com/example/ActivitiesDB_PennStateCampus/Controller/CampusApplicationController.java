@@ -155,7 +155,7 @@ public class CampusApplicationController {
         }
         return page;
     }
-    //Need a function in order to check the credit card's validity and if the user entered in the correct information;
+    //Work on this post beta-release
     public boolean validateCreditCard(@ModelAttribute("Person") Person user) {
         if (user == null || user.getUserCard() == null) {
             return false;
@@ -284,13 +284,13 @@ public class CampusApplicationController {
                 num_CGPA
         );
         //December 9 Note:Our college startMonth/Year issue was resolved as because the variables were individual, it required an individual form group for both month and date;
-        saveStudentDetails(completedStudent,startDate,collegeYr,gradDate,num_CGPA,major,null);
         completedStudent.calculateCharge(); // Safely sets the totalCharge property internally
         // 4. Save directly into PostgreSQL via JPA Hibernate
         customer_Repo.save(completedStudent);
         session.setAttribute("collegeCampus", completedStudent.getCollegeCampus());
         session.setAttribute("loggedInUsername", completedStudent.getUserCredentials().getUsername());
         session.setAttribute("loggedInUserObj", completedStudent);
+        saveStudentDetails(completedStudent,startDate,collegeYr,gradDate,num_CGPA,major,null);
         session.removeAttribute(PENDING_SIGNUP_PERSON);
         model.addAttribute("Success", "Thank you for signing up " + completedStudent.getUserCredentials().getUsername() + "! You have been added to the backend PostgreSQL database as a Student.");
         populateDiscoverModel(model, completedStudent.getCollegeCampus());
@@ -310,7 +310,7 @@ public class CampusApplicationController {
         student.setStudentMajor(major);
         // parse startingTerm into admissionDate...
         student.calculateCharge();
-        return "Finished";
+        return "paymentTab";
     }
     @PostMapping("/FacultyAdvancedDetails")
     public String ProfessorConfirm(Model model,
@@ -322,8 +322,7 @@ public class CampusApplicationController {
                                    @RequestParam(required = false) String department,
                                    @RequestParam(required = false) String officeLocation,
                                    @RequestParam(required = false) Boolean tenure){
-
-        Person pendingPerson = (Person) session.getAttribute("pendingSignupPerson");
+        Person pendingPerson = (Person) session.getAttribute(PENDING_SIGNUP_PERSON);
 
         if (!(pendingPerson instanceof Professor)) {
             model.addAttribute("errorMessage", "Your signup session expired or is invalid. Please start again.");
@@ -341,8 +340,6 @@ public class CampusApplicationController {
                 pendingPerson.getUserCredentials(),
                 pendingPerson.getUserCard()
         );
-
-        saveFacultyDetails(completedProfessor, title, department, officeLocation, area_of_Expertise, Boolean.TRUE.equals(tenure), starWorkOn);
         completedProfessor.calculateCharge();
 
         customer_Repo.save(completedProfessor);
@@ -350,6 +347,8 @@ public class CampusApplicationController {
         session.removeAttribute("pendingSignupPerson");
         session.setAttribute("loggedInUsername", completedProfessor.getUserCredentials().getUsername());
         session.setAttribute("loggedInUserObj", completedProfessor);
+        session.removeAttribute(PENDING_SIGNUP_PERSON);
+        saveFacultyDetails(completedProfessor, title, department, officeLocation, area_of_Expertise, Boolean.TRUE.equals(tenure), starWorkOn);
         model.addAttribute("Success", "Thank you for signing up " + completedProfessor.getUserCredentials().getUsername() + "! You have been added to the backend PostgreSQL database as a Professor.");
         populateDiscoverModel(model, completedProfessor.getCollegeCampus());
         return "DiscoverPenn";
@@ -369,7 +368,7 @@ public class CampusApplicationController {
         professor.setTenured(tenure);
         professor.setStartDate(startWorkOn,startWorkOn.getMonth(),startWorkOn.getYear());
         professor.calculateCharge();
-        return "Finished";
+        return "paymentTab";
     }
     @GetMapping("/UserProfile")
     public String viewUserProfile(HttpSession session, Model model) {

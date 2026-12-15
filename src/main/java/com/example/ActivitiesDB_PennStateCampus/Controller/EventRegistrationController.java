@@ -2,7 +2,7 @@ package com.example.ActivitiesDB_PennStateCampus.Controller;
 
 import com.example.ActivitiesDB_PennStateCampus.Model.DiscoverEvent;
 import com.example.ActivitiesDB_PennStateCampus.Model.EventRegistration;
-import com.example.ActivitiesDB_PennStateCampus.Repository.EventRegistrationRepository;
+import com.example.ActivitiesDB_PennStateCampus.Repository.EventRepo.EventRegistrationRepository;
 import com.example.ActivitiesDB_PennStateCampus.Service.EventRegistrationService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;

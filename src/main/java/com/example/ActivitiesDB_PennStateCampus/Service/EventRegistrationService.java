@@ -1,7 +1,7 @@
 package com.example.ActivitiesDB_PennStateCampus.Service;
 
 import com.example.ActivitiesDB_PennStateCampus.Model.EventRegistration;
-import com.example.ActivitiesDB_PennStateCampus.Repository.EventRegistrationRepository;
+import com.example.ActivitiesDB_PennStateCampus.Repository.EventRepo.EventRegistrationRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -16,7 +16,7 @@ public class EventRegistrationService {
     }
 
     public Optional<EventRegistration> findRegistration(String username, String eventTitle, String campus, String dateText) {
-        return registrationRepo.findByUsernameAndEventTitleAndCampusAndDateText(username, eventTitle, campus, dateText);
+        return registrationRepo.findByUsernameAndEventTitle(username, eventTitle, campus, dateText);
     }
 
     public void registerSpot(String username, String title, String campus,

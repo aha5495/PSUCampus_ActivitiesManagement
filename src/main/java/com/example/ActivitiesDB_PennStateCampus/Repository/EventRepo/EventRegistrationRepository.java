@@ -9,6 +9,6 @@ import java.util.Optional;
 
 @Repository
 public interface EventRegistrationRepository extends JpaRepository<EventRegistration, Long> {
-    Optional<EventRegistration> findByUsernameAndEventTitle(String username, String eventTitle);
+    Optional<EventRegistration> findByUsernameAndEventTitle(String username, String eventTitle, String campus, String dateText);
     List<EventRegistration> findByUsername(String username);
 }
