@@ -13,3 +13,12 @@ Backend: Java(foundational classes,such as the Person, Event, Address), Spring B
 Frontend:HTML(used to create the frontend of the pages),Javascript(action methods to randomly generate backend pics when methods were not implemented into the controller),Thymeleaf(the template for HTML).
 
 Database:PostGRE SQL(We used this Relational schema for users, campus events, and payment/registration records)
+
+
+Architecture & Key Features
+
+• Layered Design: Separates web routing (Controllers), business rules (Services), and database persistence (Repositories) to mirror production-grade enterprise applications.
+
+• Relational Data Persistence: Uses PostgreSQL with Spring Data JPA to enforce data integrity across student profiles, event capacities, and transaction states.
+
+• Streamlined Event Registration: Enables students to browse campus activities, complete payment workflows, and register digitally—eliminating manual check-in lines.
